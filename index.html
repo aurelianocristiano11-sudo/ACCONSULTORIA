@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AC Consultoria Empresarial - Auditoria, Contabilidade, Fiscalidade, Recursos Humanos, Planos de Negócio e Formação Profissional." />
+  <title>AC Consultoria | Organização • Conformidade • Resultado</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:#f6f8f5;color:#101010;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:90%;max-width:1180px;margin:auto}
+
+    header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,255,255,.96);border-bottom:1px solid #e8ece7;backdrop-filter:blur(12px)}
+    .navbar{height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:13px;font-weight:900;color:#090909;font-size:22px;letter-spacing:-.8px}
+    .brand img{width:58px;height:58px;object-fit:contain;border-radius:14px;background:#fff;border:1px solid #edf0ed;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+    .brand small{display:block;font-size:10px;letter-spacing:2px;color:#00a332;margin-top:-4px}
+    nav ul{display:flex;gap:25px;list-style:none;font-size:14px;font-weight:700;color:#252525}
+    nav a:hover{color:#00b336}
+    .btn{display:inline-block;padding:14px 25px;border-radius:40px;background:#00b336;color:#fff;font-weight:800;transition:.3s;border:2px solid #00b336;box-shadow:0 12px 30px rgba(0,179,54,.22)}
+    .btn:hover{background:#00952d;border-color:#00952d;transform:translateY(-2px)}
+    .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.7);box-shadow:none}
+    .btn-outline:hover{background:#fff;color:#111;border-color:#fff}
+
+    .hero{min-height:100vh;padding-top:125px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.58),rgba(0,179,54,.18)),url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1700&q=80') center/cover no-repeat;position:relative;overflow:hidden}
+    .hero::after{content:"";position:absolute;right:-180px;bottom:-220px;width:560px;height:560px;border-radius:50%;background:rgba(0,179,54,.22);filter:blur(4px)}
+    .hero-content{max-width:800px;position:relative;z-index:1}
+    .tag{display:inline-block;background:rgba(0,179,54,.16);border:1px solid rgba(0,179,54,.45);color:#dfffe8;padding:8px 18px;border-radius:30px;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:24px}
+    .hero h1{font-size:clamp(42px,7vw,76px);line-height:1.04;margin-bottom:24px;letter-spacing:-2.5px}
+    .hero h1 span{color:#00d348}
+    .hero p{font-size:20px;max-width:700px;margin-bottom:34px;color:#eef5ef}
+    .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+
+    section{padding:92px 0}
+    .section-title{text-align:center;max-width:780px;margin:0 auto 56px}
+    .section-title span{color:#00b336;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:1.6px}
+    .section-title h2{font-size:clamp(32px,4vw,48px);margin:12px 0 16px;color:#101010;letter-spacing:-1px}
+    .section-title p{color:#5e665f;font-size:17px}
+
+    .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:50px;align-items:center}
+    .founder-card{background:#fff;border-radius:32px;padding:18px;border:1px solid #e8ece7;box-shadow:0 24px 60px rgba(0,0,0,.1);position:relative;overflow:hidden}
+    .founder-card::before{content:"";position:absolute;right:-80px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:#00b336}
+    .founder-photo{height:520px;border-radius:24px;background:linear-gradient(#fff,#f3f5f3);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative;z-index:1}
+    .founder-photo img{height:100%;width:100%;object-fit:contain;object-position:center bottom}
+    .founder-info{padding:18px 8px 4px;position:relative;z-index:1}
+    .founder-info h3{font-size:24px;color:#111;line-height:1.2}
+    .founder-info p{color:#5e665f;font-weight:700;margin-top:5px}
+    .about-text h3{font-size:36px;line-height:1.18;margin-bottom:18px;color:#101010}
+    .about-text h3 span{color:#00b336}
+    .about-text p{color:#5e665f;margin-bottom:16px}
+    .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+    .mini{background:#fff;border:1px solid #e8ece7;border-radius:20px;padding:20px}
+    .mini strong{display:block;color:#00b336;font-size:22px;margin-bottom:4px}
+
+    .mvv{background:#fff}
+    .mvv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .mvv-card{background:#f6f8f5;border:1px solid #e2e9e1;border-radius:28px;padding:34px;box-shadow:0 15px 35px rgba(0,0,0,.05)}
+    .mvv-card h3{font-size:25px;margin-bottom:14px;color:#101010}
+    .mvv-card p,.mvv-card li{color:#5e665f}
+    .mvv-card ul{padding-left:18px}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+    .card{background:#fff;border-radius:28px;border:1px solid #e8ece7;box-shadow:0 18px 40px rgba(0,0,0,.06);transition:.3s;overflow:hidden}
+    .card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(0,0,0,.12)}
+    .service-img{width:100%;height:235px;object-fit:cover;filter:saturate(.98) contrast(1.04)}
+    .card-content{padding:30px}
+    .card h3{font-size:23px;margin-bottom:12px;color:#101010;line-height:1.25}
+    .card p{color:#5e665f}
+
+    .academy{background:#101010;color:#fff;position:relative;overflow:hidden}
+    .academy::before{content:"AC";position:absolute;right:-20px;top:20px;font-size:220px;font-weight:900;color:rgba(0,179,54,.1);letter-spacing:-18px}
+    .academy .section-title h2,.academy .section-title p{color:#fff}
+    .academy-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative}
+    .academy-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:32px}
+    .academy-card h3{color:#00d348;margin-bottom:14px;font-size:24px}
+    .academy-card ul{padding-left:20px;color:#eef5ef}
+    .academy-card p{color:#eef5ef}
+
+    .features{background:#073d19;color:#fff}
+    .features .section-title h2,.features .section-title p{color:#fff}
+    .feature-list{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .feature{background:rgba(255,255,255,.08);border-radius:26px;border:1px solid rgba(255,255,255,.13);overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.14);transition:.3s}
+    .feature:hover{transform:translateY(-7px);background:rgba(255,255,255,.11)}
+    .feature-img{width:100%;height:205px;object-fit:cover;filter:saturate(.96) contrast(1.05);opacity:.92}
+    .feature-content{padding:26px}
+    .feature h3{margin-bottom:10px;color:#dfffe8;font-size:21px;line-height:1.25}
+    .feature p{color:#edf8ef}
+
+    .target-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .target{background:#fff;border:1px solid #e8ece7;border-radius:20px;padding:22px;text-align:center;font-weight:800;color:#111}
+    .target span{display:block;color:#00b336;font-size:28px;margin-bottom:8px}
+
+    .cta{background:linear-gradient(135deg,#00b336,#073d19);color:#fff;text-align:center}
+    .cta h2{font-size:clamp(32px,5vw,56px);max-width:900px;margin:0 auto 18px;letter-spacing:-1px}
+    .cta p{max-width:720px;margin:0 auto 30px;font-size:18px;color:#effff3}
+    .cta .btn{background:#fff;color:#101010;border-color:#fff}
+    .cta .btn:hover{background:#101010;color:#fff;border-color:#101010}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+    .contact-box{background:#fff;padding:34px;border-radius:28px;border:1px solid #e8ece7;box-shadow:0 15px 40px rgba(0,0,0,.05)}
+    .contact-box h3{font-size:27px;margin-bottom:18px}
+    .contact-item{margin-bottom:18px;color:#5e665f}
+    .contact-item strong{display:block;color:#111;margin-bottom:3px}
+    .social-title{margin-top:24px;margin-bottom:10px;font-weight:800;color:#111}
+    .social-links{display:flex;gap:15px;margin-top:18px;align-items:center;flex-wrap:wrap}
+    .social-links a{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.10);transition:.3s;border:1px solid #e8ece7}
+    .social-links a:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(0,0,0,.16)}
+    .social-links img{width:32px;height:32px;object-fit:contain;display:block}
+    form input,form select,form textarea{width:100%;padding:15px 18px;margin-bottom:14px;border:1px solid #dbe2da;border-radius:15px;font-size:15px;font-family:inherit;background:#fff;color:#101010}
+    form select{appearance:none;background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="%2300b336" d="M7 10l5 5 5-5z"/></svg>') no-repeat right 16px center;padding-right:44px;cursor:pointer}
+    form textarea{height:132px;resize:none}
+    form button{border:none;cursor:pointer;width:100%;font-size:16px}
+
+    footer{background:#090909;color:#dfe6df;padding:45px 0;text-align:center}
+    .footer-logo{font-size:30px;font-weight:950;letter-spacing:-1px}
+    .footer-logo span{color:#00b336}
+    footer p{margin-top:10px;color:#aeb8af}
+
+    @media(max-width:950px){
+      nav ul{display:none}
+      .about-grid,.academy-grid,.contact-grid{grid-template-columns:1fr}
+      .cards,.feature-list,.mvv-grid{grid-template-columns:1fr 1fr}
+      .target-grid{grid-template-columns:1fr 1fr}
+      .founder-photo{height:440px}
+    }
+    @media(max-width:620px){
+      .navbar .btn{display:none}
+      .brand{font-size:18px}
+      .brand img{width:50px;height:50px}
+      .cards,.feature-list,.mvv-grid,.mini-grid,.target-grid{grid-template-columns:1fr}
+      .hero{padding-top:110px}
+      .hero p{font-size:17px}
+      section{padding:70px 0}
+      .founder-photo{height:380px}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="#inicio" class="brand">
+        <img src="logo-ac.png" alt="Logótipo AC Consultoria">
+        <div>AC CONSULTORIA</div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Quem Somos</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#academy">AC Academy</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <span class="tag">Organização • Conformidade • Resultado</span>
+        <h1>Transformamos informação financeira em <span>decisões estratégicas</span>.</h1>
+        <p>Consultoria empresarial especializada em auditoria, contabilidade, fiscalidade, recursos humanos, planos de negócio e formação profissional.</p>
+        <div class="hero-actions">
+          <a href="#servicos" class="btn">Conhecer Serviços</a>
+          <a href="https://wa.me/244954991917" target="_blank" class="btn btn-outline">Solicitar Consultoria</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="founder-card">
+          <div class="founder-photo">
+            <img src="aureliano-jose.png" alt="Aureliano Armando Cristiano José">
+          </div>
+          <div class="founder-info">
+            <h3>Aureliano Armando Cristiano José</h3>
+            <p>Contabilista Certificado pela OCPCA</p>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="tag" style="background:#e9f8ed;color:#00b336;border-color:#d6f0dd">Quem Somos</span>
+          <h3>Parceiros estratégicos para empresas que procuram <span>controlo, conformidade e crescimento</span>.</h3>
+          <p>A AC CONSULTORIA é uma empresa especializada em soluções estratégicas nas áreas de auditoria financeira, contabilidade, fiscalidade, gestão de recursos humanos, estudos de viabilidade económica, elaboração de planos de negócio e formação profissional.</p>
+          <p>Apoiamos organizações na organização dos processos financeiros e administrativos, no cumprimento das obrigações fiscais e laborais e na implementação de práticas de gestão sustentáveis.</p>
+          <p>Com equipa qualificada e comprometida com a excelência, disponibilizamos soluções personalizadas que permitem tomar decisões com base em informação fiável e reduzir riscos operacionais.</p>
+          <div class="mini-grid">
+            <div class="mini"><strong>Ética</strong>Integridade e confidencialidade</div>
+            <div class="mini"><strong>Rigor</strong>Informação fiável para decisão</div>
+            <div class="mini"><strong>Resultado</strong>Crescimento sustentável</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mvv">
+      <div class="container">
+        <div class="section-title">
+          <span>Identidade institucional</span>
+          <h2>Missão, Visão e Valores</h2>
+          <p>A nossa atuação combina conhecimento técnico, ética profissional e foco em resultados.</p>
+        </div>
+        <div class="mvv-grid">
+          <div class="mvv-card">
+            <h3>Missão</h3>
+            <p>Oferecer soluções empresariais de excelência nas áreas de auditoria, contabilidade, fiscalidade, gestão de recursos humanos e formação profissional.</p>
+          </div>
+          <div class="mvv-card">
+            <h3>Visão</h3>
+            <p>Ser reconhecida como referência em consultoria empresarial pela qualidade, inovação, ética e capacidade de gerar valor sustentável.</p>
+          </div>
+          <div class="mvv-card">
+            <h3>Valores</h3>
+            <ul>
+              <li>Ética e Integridade</li>
+              <li>Transparência</li>
+              <li>Excelência</li>
+              <li>Confidencialidade</li>
+              <li>Compromisso com resultados</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-title">
+          <span>O que oferecemos</span>
+          <h2>Soluções empresariais completas</h2>
+          <p>Serviços adaptados à realidade de cada cliente, com foco na conformidade, organização e desempenho.</p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80" alt="Auditoria Financeira">
+            <div class="card-content">
+              <h3>Auditoria Financeira</h3>
+              <p>Auditoria interna e externa, revisão de demonstrações financeiras, controlo interno, gestão de riscos e recomendações de melhoria.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80" alt="Contabilidade">
+            <div class="card-content">
+              <h3>Contabilidade</h3>
+              <p>Organização contabilística, processamento, demonstrações financeiras, encerramento de exercícios e relatórios de gestão.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80" alt="Fiscalidade">
+            <div class="card-content">
+              <h3>Fiscalidade</h3>
+              <p>Planeamento fiscal, consultoria tributária, apuramento de impostos, declarações fiscais, regularização e inspeções tributárias.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Recursos Humanos">
+            <div class="card-content">
+              <h3>Recursos Humanos</h3>
+              <p>Recrutamento e seleção, processamento salarial, gestão administrativa e apoio no Portal INSS.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Planos de Negócio">
+            <div class="card-content">
+              <h3>Planos de Negócio</h3>
+              <p>Estudos de viabilidade económica e financeira, análise de investimentos, projeções financeiras e apoio na captação de financiamento.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="service-img" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80" alt="Consultoria Empresarial">
+            <div class="card-content">
+              <h3>Consultoria Empresarial</h3>
+              <p>Apoio à gestão, melhoria de processos, organização administrativa, estruturação de negócios e acompanhamento estratégico.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="academy" id="academy">
+      <div class="container">
+        <div class="section-title">
+          <span>AC Academy</span>
+          <h2>Formação Profissional</h2>
+          <p>Capacitamos profissionais e equipas nas áreas mais importantes da gestão empresarial.</p>
+        </div>
+        <div class="academy-grid">
+          <div class="academy-card">
+            <h3>Áreas de Formação</h3>
+            <ul>
+              <li>Auditoria Financeira</li>
+              <li>Contabilidade</li>
+              <li>Fiscalidade</li>
+              <li>Gestão de Recursos Humanos</li>
+            </ul>
+          </div>
+          <div class="academy-card">
+            <h3>Objetivo</h3>
+            <p>Desenvolver competências práticas, técnicas e profissionais para empresas, empreendedores, estudantes e profissionais que desejam melhorar a sua atuação no mercado.</p>
+            <br>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <div class="section-title">
+          <span>Diferenciais</span>
+          <h2>Por que escolher a AC CONSULTORIA?</h2>
+          <p>Unimos conhecimento técnico, acompanhamento próximo e soluções personalizadas.</p>
+        </div>
+        <div class="feature-list">
+          <div class="feature">
+            <img class="feature-img" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=900&q=80" alt="Equipa qualificada">
+            <div class="feature-content">
+              <h3>Equipa qualificada</h3>
+              <p>Profissionais experientes e preparados para responder às exigências empresariais.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <img class="feature-img" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80" alt="Atendimento personalizado">
+            <div class="feature-content">
+              <h3>Atendimento personalizado</h3>
+              <p>Soluções adaptadas à dimensão, setor e realidade de cada cliente.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <img class="feature-img" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80" alt="Ética e confidencialidade">
+            <div class="feature-content">
+              <h3>Ética e confidencialidade</h3>
+              <p>Tratamento responsável da informação empresarial e financeira.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <img class="feature-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Foco em resultados">
+            <div class="feature-content">
+              <h3>Foco em resultados</h3>
+              <p>Trabalhamos para melhorar processos, reduzir riscos e apoiar decisões estratégicas.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <img class="feature-img" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt="Conformidade legal">
+            <div class="feature-content">
+              <h3>Conformidade legal</h3>
+              <p>Apoio no cumprimento das obrigações fiscais, laborais e administrativas.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <img class="feature-img" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80" alt="Acompanhamento permanente">
+            <div class="feature-content">
+              <h3>Acompanhamento permanente</h3>
+              <p>Presença contínua para apoiar a evolução e sustentabilidade do negócio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <span>Público-alvo</span>
+          <h2>Para quem trabalhamos</h2>
+          <p>As nossas soluções destinam-se a organizações e profissionais que valorizam gestão, conformidade e crescimento.</p>
+        </div>
+        <div class="target-grid">
+          <div class="target"><span>01</span>PME</div>
+          <div class="target"><span>02</span>Grandes Empresas</div>
+          <div class="target"><span>03</span>Startups</div>
+          <div class="target"><span>04</span>ONG</div>
+          <div class="target"><span>05</span>Cooperativas</div>
+          <div class="target"><span>06</span>Associações</div>
+          <div class="target"><span>07</span>Empreendedores</div>
+          <div class="target"><span>08</span>Instituições Privadas</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Organizamos o sucesso da sua empresa.</h2>
+        <p>Fale connosco e descubra como podemos apoiar a sua gestão financeira, fiscal e empresarial.</p>
+        <a href="https://wa.me/244954991917" target="_blank" class="btn">Falar no WhatsApp</a>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-title">
+          <span>Contacto</span>
+          <h2>Solicite uma consultoria</h2>
+          <p>Estamos disponíveis para analisar a necessidade da sua empresa e apresentar a solução adequada.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Informações</h3>
+            <div class="contact-item"><strong>Telefone</strong>+244 924 881 255</div>
+            <div class="contact-item"><strong>WhatsApp</strong>+244 954 991 917</div>
+            <div class="contact-item"><strong>Email</strong>ac.consultoria03@gmail.com</div>
+            <div class="contact-item"><strong>Morada</strong>Talatona – Rua 70 Nova Vida, Bairro Avó Gomes</div>
+            
+
+            <div class="social-title">Siga-nos nas redes sociais</div>
+            <div class="social-links">
+              <a href="https://www.facebook.com/acconsultoria11" target="_blank" title="Facebook" aria-label="Facebook da AC Consultoria">
+                <img src="facebook.png" alt="Facebook">
+              </a>
+              <a href="https://www.instagram.com/ac.consultoria03/" target="_blank" title="Instagram" aria-label="Instagram da AC Consultoria">
+                <img src="instagram.jpg" alt="Instagram">
+              </a>
+              <a href="https://www.linkedin.com/company/acconsultoria03/?viewAsMember=true" target="_blank" title="LinkedIn" aria-label="LinkedIn da AC Consultoria">
+                <img src="linkedin.png" alt="LinkedIn">
+              </a>
+              <a href="https://api.whatsapp.com/send/?phone=244954991917&text&type=phone_number&app_absent=0" target="_blank" title="WhatsApp" aria-label="WhatsApp da AC Consultoria">
+                <img src="whatsapp.png" alt="WhatsApp">
+              </a>
+            </div>
+          </div>
+          <div class="contact-box">
+            <h3>Envie uma mensagem</h3>
+            <form id="contactForm">
+              <input type="text" id="nome" name="nome" placeholder="Nome" required>
+              <input type="email" id="email" name="email" placeholder="Email" required>
+              <input type="tel" id="telefone" name="telefone" placeholder="Telefone">
+              <select id="servico" name="servico" required>
+                <option value="" disabled selected>Selecione o tipo de serviço</option>
+                <option value="Auditoria Financeira">Auditoria Financeira</option>
+                <option value="Contabilidade">Contabilidade</option>
+                <option value="Fiscalidade">Fiscalidade</option>
+                <option value="Gestão de Recursos Humanos">Gestão de Recursos Humanos</option>
+                <option value="Planos de Negócio e Estudos de Viabilidade">Planos de Negócio e Estudos de Viabilidade</option>
+                <option value="Consultoria Empresarial">Consultoria Empresarial</option>
+                <option value="AC Academy - Formação Profissional">AC Academy - Formação Profissional</option>
+              </select>
+              <textarea id="mensagem" name="mensagem" placeholder="Mensagem" required></textarea>
+              <button class="btn" type="submit">Enviar Mensagem</button>
+            </form>
+            <p style="font-size:13px;color:#5e665f;margin-top:12px;">
+              Ao clicar em enviar, será aberto o seu aplicativo de email com a mensagem preenchida.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-logo">A<span>C</span> CONSULTORIA</div>
+      <p>Organização • Conformidade • Resultado</p>
+      <p>“Organizamos o Sucesso”</p>
+      <p>© 2026 AC CONSULTORIA. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+  <script>
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const servico = document.getElementById('servico').value;
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      const destinatario = 'ac.consultoria03@gmail.com';
+      const assunto = encodeURIComponent('Pedido de Consultoria - AC CONSULTORIA');
+      const corpo = encodeURIComponent(
+        'Nome: ' + nome + '\n' +
+        'Email: ' + email + '\n' +
+        'Telefone: ' + telefone + '\n' +
+        'Serviço solicitado: ' + servico + '\n\n' +
+        'Mensagem:\n' + mensagem
+      );
+
+      window.location.href = 'mailto:' + destinatario + '?subject=' + assunto + '&body=' + corpo;
+    });
+  </script>
+</body>
+</html>
